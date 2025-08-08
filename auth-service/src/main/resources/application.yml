@@ -1,0 +1,28 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: auth-service
+
+  datasource:
+    url: jdbc:postgresql://tide-captain-8121.jxf.gcp-us-east1.cockroachlabs.cloud:26257/auth?sslmode=verify-full
+    username: monica
+    password: 7SIAUPt1ekTVGy53sJeKYA
+    hikari:
+      data-source-properties:
+        sslmode: verify-full
+        sslrootcert: ${user.home}/AppData/Roaming/postgresql/root.crt
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka

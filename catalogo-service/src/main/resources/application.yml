@@ -1,0 +1,51 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-service
+
+  cloud:
+    gateway:
+      routes:
+        - id: auth-route
+          uri: lb://auth-service
+          predicates:
+            - Path=/auth/**
+          filters:
+            - RewritePath=/auth/(?<segment>.*), /${segment}
+
+        - id: publicaciones-route
+          uri: lb://publicaciones-service
+          predicates:
+            - Path=/pub/**
+          filters:
+            - RewritePath=/pub/(?<segment>.*), /${segment}
+
+        - id: catalogo-route
+          uri: lb://catalogo-service
+          predicates:
+            - Path=/cat/**
+          filters:
+            - RewritePath=/cat/(?<segment>.*), /${segment}
+
+        - id: notificaciones-route
+          uri: lb://notificaciones-service
+          predicates:
+            - Path=/notif/**
+          filters:
+            - RewritePath=/notif/(?<segment>.*), /${segment}
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: monica
+    password: dIeHVx7pIratisjJflknCA
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+jwt:
+  secret: mxoinoimcaardaIeHVx7pIratisjJflknCA
